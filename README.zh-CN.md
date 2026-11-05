@@ -1,3 +1,5 @@
+> English: [README.md](README.md) · 简体中文（本文件）
+
 # Traveling-v2: 智能旅游规划系统
 
 基于 DeepSeek LLM 和高德地图 API 的 AI 智能旅行规划系统，提供行程规划、地图导航、景点推荐等功能。
