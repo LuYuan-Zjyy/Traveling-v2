@@ -1,147 +1,149 @@
-# Traveling-v2: 智能旅游规划系统
+<div align="center">
 
-基于 DeepSeek LLM 和高德地图 API 的 AI 智能旅行规划系统，提供行程规划、地图导航、景点推荐等功能。
+<img src="assets/banner.svg" alt="Traveling-v2" width="100%"/>
 
-## ✨ 核心功能
+# Traveling-v2
 
-- **AI 行程规划** - 使用 DeepSeek LLM 生成详细的日程规划
-- **地图导航** - 集成高德地图，显示景点位置、路线规划、距离/耗时估算
-- **智能推荐** - 自动搜索景点、餐厅、酒店，基于用户偏好推荐
-- **天气预报** - 实时查询目的地天气信息
-- **可视化界面** - 基于 Leaflet 的交互式地图，直观展示规划结果
+**A multi-agent travel planner that turns one sentence into a mapped, budget-aware itinerary.**
 
-## 🚀 快速开始
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](orchestrator/requirements.txt)
+[![Flask](https://img.shields.io/badge/Flask-web%20app-000000?logo=flask&logoColor=white)](MCP_map/app.py)
+[![Leaflet](https://img.shields.io/badge/Leaflet-maps-199900?logo=leaflet&logoColor=white)](MCP_map/static/app.js)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-### 前置要求
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-- Python 3.8+
-- 高德地图 API Key（需要开通"Web 服务"）
-- DeepSeek API Key
-
-### 配置环境
-
-1. **编辑 `.env` 文件**
-```
-DEEPSEEK_API_KEY=sk-xxxxxx
-AMAP_API_KEY=xxxxxx
-```
-
-2. **安装依赖**
-```bash
-cd MCP_map
-pip install -r requirements.txt
-```
-
-### 运行应用
-
-```bash
-# 启动 Flask 应用
-cd MCP_map
-python -c "from app import app; app.run(debug=False, port=5000)"
-
-# 然后打开浏览器访问
-http://localhost:5000
-```
-
-## 📁 项目结构
-
-```
-Traveling-v2/
-├── .env                    # 环境变量配置（填入密钥）
-├── README.md               # 本文件
-│
-├── MCP_map/                # 🌐 Web 应用（主要功能）
-│   ├── app.py              # Flask 后端
-│   ├── requirements.txt
-│   ├── static/
-│   │   ├── app.js          # Leaflet 地图脚本
-│   │   └── style.css
-│   └── templates/
-│       └── index.html      # Web UI
-│
-├── orchestrator/           # 🤖 主控 Agent（核心规划）
-│   ├── orchestrator.py     # 主控 Agent
-│   ├── main.py             # 命令行入口
-│   ├── config.py           # 配置管理
-│   ├── amap_tools.py       # 高德 API 工具
-│   ├── deepseek_client.py  # DeepSeek 客户端
-│   ├── prompts.py          # LLM 提示词
-│   ├── result_store.py     # 结果存储
-│   └── requirements.txt
-│
-├── Multi-agent/            # 📂 垂直领域 Agent
-│   ├── culture/            # 文化推荐
-│   └── Route/              # 路由优化
-│
-└── Anqing_Data/            # 📊 示例数据
-```
-
-## 💡 使用示例
-
-### Web 界面（推荐）
-
-1. 打开 http://localhost:5000
-2. 输入旅行需求：`安庆市 3 天，预算 2000 元，喜欢文化和美食`
-3. 点击 **"AI 规划"**
-4. 查看规划结果和地图
-
-### 命令行
-
-```bash
-cd orchestrator
-python main.py
-# 输入：西安 3 天旅游，预算 5000 元
-```
-
-## 🔧 API 配置
-
-### 高德地图
-
-访问 [高德开放平台](https://console.amap.com/dev/key/app) 申请 Web Key
-
-### DeepSeek
-
-访问 [DeepSeek](https://www.deepseek.com) 获取 API Key
-
-## 📊 工作流程
-
-```
-用户输入
-  ↓
-[意图识别] - 解析旅行需求
-  ↓
-[任务分解] - 调用高德 API 收集数据
-  ↓
-[规划生成] - DeepSeek 生成行程
-  ↓
-[地图可视化] - 前端显示结果
-```
-
-## 🐛 故障排查
-
-### 地图无法显示路线
-
-1. 按 F12 打开浏览器控制台，检查是否有错误
-2. 验证 `.env` 中 `AMAP_API_KEY` 是否正确
-3. 查看后端日志中 `[ROUTE DEBUG]` 的输出
-
-### 规划失败
-
-- 检查 DeepSeek API 连接
-- 确保 API 密钥有效且有余额
-- 查看错误日志
-
-## 📝 输出
-
-规划结果保存在 `orchestrator/outputs/sessions/` 中
-
-## 🙏 致谢
-
-- [高德开放平台](https://amap.com)
-- [DeepSeek](https://www.deepseek.com)
-- [Leaflet.js](https://leafletjs.com)
+</div>
 
 ---
 
-**需要帮助？** 查看项目源代码或提交 Issue
+## Why
 
+Asking an LLM for "3 days in Xi'an, ¥5000, culture and food" gives you paragraphs. A usable plan needs **real POIs, real travel times, a budget that adds up, and a map you can follow**.
+
+Traveling-v2 splits that job across specialist agents instead of one prompt: an orchestrator parses the request, a data-collection agent pulls POIs / routes / weather from AMap, domain agents handle culture, budget, routing and narrative, and a quality-evaluation agent checks the assembled plan before anything reaches the map.
+
+It also exports plans in the **TravelPlanner** and **TripTailor** benchmark formats, so the same system can be scored on public multi-constraint planning benchmarks instead of eyeballed.
+
+## How it works
+
+```mermaid
+flowchart TB
+    U["User request<br/>city · days · budget · interests"] --> W["Flask web UI<br/>MCP_map"]
+    W --> O["Orchestrator<br/>intent → tasks → assembly"]
+
+    subgraph Agents["Specialist agents"]
+        D["Data collection<br/>POIs · weather"]
+        C["Culture<br/>what to see and why"]
+        B["Budget<br/>cost roll-up"]
+        R["Route<br/>order + travel time"]
+        G["Guide<br/>day-by-day narrative"]
+        Q["Quality eval<br/>constraint & consistency checks"]
+    end
+
+    O --> D --> C --> B --> R --> G --> Q
+    Q --> W
+
+    D -.->|POI / routing / weather| M[("AMap Web Services")]
+    C -.->|LLM| L[("DeepSeek")]
+    B -.-> L
+    G -.-> L
+
+    O --> X["export_eval<br/>TravelPlanner / TripTailor JSON"]
+```
+
+Each agent has its own state, memory and prompt, and the orchestrator owns the plan context — so a failure in one stage is visible instead of silently corrupting the itinerary.
+
+## Features
+
+- **Intent to tasks** — parses free-form Chinese/English requests into city, days, budget and interests.
+- **Grounded POIs** — every attraction / restaurant / hotel comes from AMap, not from the model's memory.
+- **Budget you can audit** — per-day and total cost roll-up with per-category breakdown.
+- **Route-aware ordering** — visit order respects travel time between stops instead of clustering by keyword.
+- **Interactive map** — Leaflet view with markers, polylines and per-stop details.
+- **Plan quality gate** — a dedicated evaluation agent checks completeness, budget and consistency before display.
+- **Benchmark export** — emit TravelPlanner / TripTailor compatible JSON and score it with the official evaluators.
+
+## Quickstart
+
+**Requirements:** Python 3.10+, a DeepSeek API key, and an AMap **Web Service** key.
+
+```bash
+git clone https://github.com/LuYuan-Zjyy/Traveling-v2.git
+cd Traveling-v2
+cp .env.example .env          # fill DEEPSEEK_API_KEY + AMAP_API_KEY
+
+pip install -r MCP_map/requirements.txt
+python -c "from MCP_map.app import app; app.run(port=5000)"
+```
+
+Open <http://localhost:5000>, then try:
+
+> 安庆市 3 天，预算 2000 元，喜欢文化和美食
+
+Command-line planner:
+
+```bash
+cd orchestrator
+pip install -r requirements.txt
+python main.py
+```
+
+## Agents
+
+| Agent | File | Responsibility |
+| :-- | :-- | :-- |
+| Orchestrator | `orchestrator/orchestrator.py` | Intent parsing, task graph, assembly |
+| Data collection | `Multi-agent/agents/data_collection_agent.py` | POIs, weather, raw signals from AMap |
+| Culture | `Multi-agent/agents/culture_agent.py` | What is worth seeing, and why |
+| Budget | `Multi-agent/agents/budget_agent.py` | Cost model and budget compliance |
+| Route | `Multi-agent/Route/route_planning_agent.py` | Stop ordering, travel time |
+| Guide | `Multi-agent/agents/guide_agent.py` | Day-by-day narrative |
+| Quality eval | `Multi-agent/agents/quality_eval_agent.py` | Completeness / consistency gate |
+
+Shared infrastructure lives in `Multi-agent/core/` (agent state, memory, planning context) and `Multi-agent/tools/` (AMap, DeepSeek, search, result store).
+
+## Benchmark export
+
+Benchmark data is **not vendored** (it would add ~300 MB to every clone). Fetch it on demand:
+
+```bash
+bash scripts/fetch-benchmarks.sh        # Windows: .\scripts\fetch-benchmarks.ps1
+```
+
+Then export and score:
+
+```bash
+python -m orchestrator.export_eval --format triptailor
+python -m orchestrator.export_eval --format travelplanner
+```
+
+Outputs land in `orchestrator/outputs/` and can be fed to the official `eval.py` of each benchmark.
+
+## Project layout
+
+```
+MCP_map/         Flask app + Leaflet frontend (the product)
+orchestrator/    Orchestrator, AMap/DeepSeek clients, prompts, plan store, benchmark export
+Multi-agent/     Specialist agents, shared core (state/memory/context), knowledge base, tools
+scripts/         fetch-benchmarks.{sh,ps1}
+```
+
+## Roadmap
+
+- [ ] **Streaming plan generation** so the UI fills in day by day instead of waiting for the full plan.
+- [ ] **Hotel search** integrated into the budget agent (currently POI-focused).
+- [ ] **English prompt set** alongside the Chinese templates.
+- [ ] **Deterministic replay** of a session for debugging (record AMap responses, replay offline).
+- [ ] **Eval dashboard**: run the benchmark export and show constraint pass rates in the UI.
+
+See [open issues](https://github.com/LuYuan-Zjyy/Traveling-v2/issues) — `good first issue` items are scoped for an afternoon.
+
+## Contributing
+
+Issues and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and please **never commit `.env` or API keys**.
+
+## License
+
+[MIT](LICENSE) © 2026 LuYuan-Zjyy

@@ -4,29 +4,27 @@ __pycache__/
 *.egg-info/
 dist/
 build/
-*.egg
+.venv/
+venv/
 
 # Environment
 .env
-*.env.local
+.env.local
+
+# Vendored benchmarks / large sample data — fetch with scripts/fetch-benchmarks.*
+third_party/
+Anqing_Data/
 
 # Node
 node_modules/
-package-lock.json
 
-# IDE
+# IDE / OS
 .idea/
 .vscode/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
-*.png
-*.jpg
-!TravelPlanner/images/*.png
 
-# Generated outputs (uncomment to ignore)
-# orchestrator/outputs/sessions/
-# orchestrator/outputs/*.json
+# Generated plans
+orchestrator/outputs/sessions/

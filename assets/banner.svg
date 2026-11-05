@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Traveling-v2 — multi-agent travel planner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071a14"/>
+      <stop offset="55%" stop-color="#0d2b22"/>
+      <stop offset="100%" stop-color="#12463a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <circle cx="1040" cy="60" r="170" fill="#34d399" opacity="0.07"/>
+  <circle cx="170" cy="270" r="150" fill="#22d3ee" opacity="0.08"/>
+
+  <g transform="translate(72, 76)">
+    <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#accent)" opacity="0.16"/>
+    <circle cx="32" cy="32" r="16" fill="none" stroke="url(#accent)" stroke-width="3.5"/>
+    <path d="M32 18 L36 27 L46 28 L38 35 L40 45 L32 40 L24 45 L26 35 L18 28 L28 27 Z"
+          fill="none" stroke="#6ee7b7" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <text x="156" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="46"
+        font-weight="700" fill="#f8fafc">Traveling-v2</text>
+  <text x="72" y="168" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20"
+        fill="#cbd5e1">A multi-agent travel planner that turns a sentence into a mapped itinerary.</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#e2e8f0">
+    <rect x="72" y="204" width="178" height="38" rx="19" fill="#ffffff" opacity="0.07"/>
+    <text x="161" y="229" text-anchor="middle">Orchestrator</text>
+
+    <rect x="264" y="204" width="196" height="38" rx="19" fill="#ffffff" opacity="0.07"/>
+    <text x="362" y="229" text-anchor="middle">Domain agents</text>
+
+    <rect x="474" y="204" width="196" height="38" rx="19" fill="#ffffff" opacity="0.07"/>
+    <text x="572" y="229" text-anchor="middle">AMap tools</text>
+
+    <rect x="684" y="204" width="216" height="38" rx="19" fill="#ffffff" opacity="0.07"/>
+    <text x="792" y="229" text-anchor="middle">Leaflet rendering</text>
+  </g>
+
+  <text x="72" y="272" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14"
+        fill="#94a3b8">Flask · Leaflet · AMap Web Services · DeepSeek · benchmark export to TravelPlanner / TripTailor</text>
+</svg>
